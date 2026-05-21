@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI快捷导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", PingFang SC, sans-serif;
+        }
+        body {
+            background: #f5f5f7;
+            min-height: 100vh;
+            padding: 80px 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .main-title {
+            font-size: 42px;
+            font-weight: 600;
+            color: #1c1c1e;
+            letter-spacing: -0.6px;
+            margin-bottom: 50px;
+        }
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .ai-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 20px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.2,0,0.2,1);
+        }
+        .ai-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 50px rgba(0,0,0,0.07);
+        }
+        .logo-box {
+            width: 76px;
+            height: 76px;
+            border-radius: 20px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+        .logo-doubao {
+            background: #4080FF;
+            font-size: 34px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .logo-deepseek {
+            background: #5B6FFF;
+            font-size: 34px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .logo-yuanbao {
+            background: linear-gradient(135deg, #00D26A, #00C45C);
+        }
+        .logo-tongyi {
+            background: #FF9500;
+            font-size: 34px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .ai-name {
+            font-size: 20px;
+            font-weight: 500;
+            color: #1c1c1e;
+            margin-bottom: 8px;
+        }
+        .ai-info {
+            font-size: 14px;
+            color: #82828a;
+        }
+        .foot-desc {
+            margin-top: 90px;
+            font-size: 13px;
+            color: #a0a0a8;
+        }
+        @media (max-width: 768px) {
+            .ai-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .main-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">AI智能快捷入口</h1>
+
+        <div class="ai-grid">
+            <!-- 豆包 -->
+            <a href="https://www.doubao.com" target="_blank" class="ai-card">
+                <div class="logo-box logo-doubao">豆</div>
+                <div class="ai-name">豆包</div>
+                <div class="ai-info">全能智能助手</div>
+            </a>
+
+            <!-- DeepSeek -->
+            <a href="https://www.deepseek.com" target="_blank" class="ai-card">
+                <div class="logo-box logo-deepseek">D</div>
+                <div class="ai-name">DeepSeek</div>
+                <div class="ai-info">深度智能大模型</div>
+            </a>
+
+            <!-- 元宝 已嵌入Base64图片 -->
+            <a href="https://yuanbao.tencent.com" target="_blank" class="ai-card">
+                <div class="logo-box logo-yuanbao">
+                    <img src="data:image/png;base64,UklGRhgSAABXRUJQVlA4IAwSAAAQhgCdASraAdoBPp1Oo0ylpKMiJFJouLATiWVu4WtERmodjO8+8A29dG6rKjndN9b/Z/x36rznz7JzcBwvY/5k8/+2j0peYd+tXTm/7Poj81z1C/4/0deqy9G7zaf/V7Vf7j+i7qpPznzfXdrD/B20M7RcTnAB9f4lfzN7PCJ+4AOgUkmSCotmASTJBUWzAJJkgqLZgEkyQVFswCSZIKi2YBJMkFRbMAkmSCotkzEX//PfKb6dGYfMTa5Edn5nCkdKRVJiiz1riXjbUUqi2YBIohn5Wa3aDx/Mi4QZDtASDsX7jrO7jOfcwWtT9hZ9D6bZgEkyQU+zbtwKy5P4N7CSQGsGe647M2PjZ9FQoPaD3KagVDoJAHQKSTJAFI+v0L48WKB3PESKcJJOph/WilY+i/SiXtrZCBsdaVRbJPGPsXoYqW0Ht335RFlRoIiyHY/3G3NHKLS7WV10U5Px0Ov0CkkxVgTCNTW5XZj01RaIpNzsKtpeKDpe+zik7XJqJQ9ocfHNcP2prcvG2okiVGPA8FSb6dnh9aox7x/A9O9VRDeCCrveAbAiVh+CNY+Lf5sUAOba3GlI0KqTODcfR934mZo/aXBmvDi6ufeCl1nGb12/xq1Nrsmp43vuNlg0W9FkwKnLqCuEgg+B8ydL37wr/ShShUWodcdJYY6/J3ejfegVd7+SuBgZoO+Mnz3+dlAIK9jXyo5vZa9bwBuCgDnQb4smAGbWFEdj8EoDBHPDxgv3WOcyClFdABi9VkUYehiiXZf719JTY9yTtp11iMFk2M/d5cGRLtnPfourK+1by2GxOlsh0CL/7k3uyTIuFezcGUIEqOlhdhq55NF53JBS9g3xOCVso3MUpIkfeKyp0Cbn0IjkxD9u+dM3ics+9XtUsjkGeaAciFrPWPodpUMpjkqij/CSemq7Jy1vssvu+VPwLhWcqxrPu5YNyQrWxVq52qIpLt/jWGCIfpzHeP3tl1uV/+st4efEA4VtF5KMjgP0D8QTx+ADbUU2ZlTxwuZ37HnwmcE/EbYKpfnDodTwp5clkORH23KfrAUzgG/IWzQNamFJJib8QSejJAPfFlPT4IpBUWzAO+ABKtg5b86Dl4227muHwm42jcITB8vW2yB5aSCouEOo+umBFfCLCkkyP9rWcgpr4lXCtxyRVm1pOQ+nSnMbmrijHcb/o+FSZIKi2RbJbJAoTbUic9yzpIZlJQsbQITTqf0jWWOrD6JrR8XAB0CkhwvSKUvHi8w61rBiELWnvME2QO4c7ddtwV7sOjs7+9Sj1dApJMkFUIsmWLP99kSlFQRkDDcHFE2/Gpn/9dxP98ZPB5rjrSqLZgEkyVT3wa3dSAcTcMjRtEeG5rfiA6p/B9DbUUqi2YBJMkFRbMArg3HWlUWzAJJkgqLZgEkyQVFswCSZIKi2YBJMkFRbMAkmR/gAAP79bwAAAAAAAAAAAAAAAAFhX1RCEx2qpj9ZeMpB+yqF3elqj0PRyR1FDUEW2OKCJSVhCP21n5YbIVDKw+jsYO041VHoURYzBJPf2PS4hxUJvE6Y2dIGlHMQ6OK/yg82B9z/SHMeLkxC6GI8Bzsg8X6+s9XEq+/ZLAoCYPxOBSb7ADaJOMt7oaWEXYke5Ex2OcuCwGOkSiYAAAbxYjbeismiWh3528g2rW3KPc7RX44+5vlelaJC+ayjWb2lFjdnQwQwcxP+OMloAYw5iVkmlvxuqUep7cNcLDXQxdRk8/TQfG0a01ReVVDq4KwAMFXCZAKdok1+0XiO7Qgy4gILHvk5NXonm/jo6/qdLLyVDX8s5HgklR1LgUAUJdrzJ2ehc2dbivyeLRNuyl/AAAhMh5RbGELKe3Pf0/WOMLwLYi82xAKoTtzX895UVZgBuFviLR3VQBaNN8wM0X7LbUGBCprSJrHDJdn1ljQutfUF5tTzFa3EinK7Fb5TqOy/QO0pb3/SkDX7YKhBRylHBd1yxl7HtwkIQ8qrZkLJ1XgFxSxBRlgH7heGnmQ/aW0fxmdOOdkElwAILVZiLsgYODPPg/fa2UL7qFyECUwoKUdq03zMRSZQK2ZxpQ6p28dc4Ikxg+L2+u1Fk+1e0q3Dj360Bb/UhA3FOdVWCE2aH0AMJjADoEpCkQ4h2pKEg3L8FOk9zSAbWFO4IB4lAf6EMQPD3OdeBvGEbHTWIFhf1rABIEyt2wN+DFnnnIP4nbrKfcqP73ePdQzTzrVP8aGpb3EoSreQjeElVtOYT2Y20H7zXfmMrEsjo5hEm3DI+1RS60llnoxkKBaVQ/kFBAzCZxNvZx77Y8xf0QbnKgQRVmDK8OFCisClCX0fgmQpb+d9HwBEFL1WWAE8hxQdM9unPSqyif+ox4BF9byhjTFAhMxwwV6u3cn3BsHmW5est81H44KX1QjwCGnb6MqI0olOoiBdugRpB8bcG7HgU1NNMKeEF0cXQELufO9YeCGFkLIhJ0WtfLGJrI0g6gjEnSw6ISPasjDVAaPskfkIv1nHoQPd1pYxgG108l7//jCF139qylR8cKpm8Ni3cSTKVdKoYeyB7ZvP6PCwkENtXpKgNSJd8fDvqKkuZzmUcLQGI6e6fdkdHusBi/ApZzGma0IIkOBJj4RUmRHJCXvyRBmd+8zIuC61fB7UGi0FHdkG1RGav7VRfkwLKkZQwo+CtDLz+78r28cUxyv5JC86NUMk78zWdC8s3AxIn6nPAp6O+4XdMYoRNAcXOGMJ1XBBjcMWSI2Dx8/NGurp4268w44f4a75vmalEnJIDuFQleTXjiFXJ5iZMVVRaLOWIYiGMutEN9Ev5+uQLbiAkGLXCV7Ew8qtecxaxt309xcauf9WVYQJ+aLGxAs/wq3IcIv9vj+3XKA85lD7t0uEllI2mtljdCBFZ93qj74xfj9rHFUKZqUXb1C/dFfJqkW4AFdAFSTyXEX6u7ejTs6bLLRMx3U3bTTnTcFoiEb0JrdZPF79DyxH8sZ1oJjzXdt0gbFWQ+IofiUidbGYP9Nr/bkp3SXa5haIp0Lv4ZW5kfQ9TiWdLfz42cvcLOZw3b6ZIswr++eMDQUtUQFqj7FmazwCKuyOfY6+tVgkoRHt0sxadzky/OAFa8i+vHDZAU/YblggHwc+ROs3lH/ENoaBai/fGxPk+DxhiTTfvRKUrbX0Kt12500ymAoxG/RpxoDyUn7kszc2+rNMfMGfzwwb5PlS6K8nODaSXIl9KnAJ6VavzChSAvqENxtjmiV4OIbc2J++EMyjCTPsdEHySpmd4file8ohfBl/j9BmDfetyip8GfSiGq+/bchBNkh5fVeWX9nkyu3hwKPqPUAwVyFQiU8iMMPxsUFxkBZ/KAJ07fsef7p5o6Qa9vvwK5FWIG8VyadKlJWqvQx2Xlr4ofPa7P9cm0b0HNyByDXUjI7RRB+RlIUJMzhYMcWAKAWawEkHo4IvDQl5WaoAnvRDPtZQKR6Wne+yhPfKoUoEY0DH/MFk0/cV3ftSkletL8XjWpRtAA7fzxH8xPeu2o7AkPFAR0bBcuVbWur6T0gXBAhcRa/lx8W5531LJWnyuHw3tsFIpLD5/H/IljkV0ZljSq/UyvXUOodV9S1PzZyyBx5s500zddyxKuyNeYDoIf6nc9K6sCy8SXPA2p0Eb+3eGJgy4puL5GO0YeS8QSZ6Oh8w1cbivXAj+6sI9z9BWVj907veisAOiUuu7i7E4+LgXa9n0cRpBOMRDmgWoiONikp9njmPk+5n3oQhsOzQD/wAyrLCj0V5mjSlBx7bc4MjYFvV/RslnLdbdo1OxPCRismwgUwVBBUBUpWK16pDZofKKlIwOXZgMIw1/sgRkmoj5HdnIXw/aKzhmlT/OVgEqMQ6ma3JebnaOyCY4m5d/EKiBoqQMW+26pPvhu5dz/1EUmfrAdM8c3hZXLXQ02C4H+1yCejq/jjT7u6YGMiLtWIcGYiN5AjvpolZXTuakQCUh5b0EXFKbGoM2TVvDF8ZiIAvhB+190IR/k3LBPyuwGpR5K6bpT18D0zARv6zB0urBCAgllcQHuR4fh3wGS4xXT1E5L8CySRRMxVNnqVAmz7YnZbkZMNdF8h9qgTUC5WRLgTr20BDXfNXwPkkX5/4E+Ra+2mu2yT6mjJvtiuN9Y2LNBPVrHLeIGbJozEic7hE89PVrIqPeMq6gB8qhkB0shT6cssMMF9qbMhLPQvK1x5a8UPN1AOAKUajxlLUjiyI2H8997YpcC9Zp+Lzbenl0vVe545BoAljCoKZOjJG6aQHqVgpRRV5WKAaRD76oo+0O1SrW3yT6r54eBheyRy0ztkGq4x1+o3CDBZVavSkRlM10pbxpIU+Ya5i12sDfnzTmNJ9ZmZtUEk2Gw1U6YWrp5yFl1HIGBsiytk8q0oq2p5jibZSPYD90SZ4/VtImgNyuA0WCwbHMmjTzTpBomi9sqPxh0ZxhUBX055AqjtRF8NsuW3X5A47X6v23naKGuiMpJiSKxJcER0KZi/nfxzHsBRZnG/GcXxIIwK7ET/Orwr5ptwy2a5BXtZATkrH+L6hNWMe22EWWteu8KytDg1UOzLcAeYk7lN54n4GpERIK0JyTOsv/hgpuLWB0MrDkCyC5wsTJiBTO1ZQCSDuMMGHNG9hRKQzxrOARwfoMCvKhzI8gO0DNVz6wATP53mJaIJfyFyFTs6dFD5IeUUI0BzOnyeH0LhEkamPnOTH7haAEUsZrwcwWz2smWs0cTQCWrw3D+dYeQfCz8wi++f/8XP77wxNBAebgqe6nbxMSVAmMwDcbmTr4U6KUbmcUHURt+9DTDdBRAfZv3peiaPFwguu9Jwy2EWP+jIP+lVOAvUbG+gyYhbLBIAlmdyWqRS+UhP8mCh1om7gY5c8lfwNfjIqrhOYsruIlx7NmVYCshctL8cPvU2Ec25iDFE9rxolf8ZEFT4zVjK80OPc4dWS2gYlZof1O/yIF0mG/zv/g38jEOcy+6WelR9sk5EvuKVWJdgkeYM7KCJ0P/LJ0vkJxOcxcGnBcjbyfNz63XnS846wZ6GKJZBcPBlzUfu534gmPJeaOyvqSRwfbFyY343nTWWXFaukK08eQAKZO0zzuHLBu6mh1wBYVRA55QQ7ab+Q+I+ORpNp+M7VNE4I+v3INMyPu+97iY6cqNnGrGo5uqSAKrMkftIpQ7dj1His+6hGmgjrfetezONKfhd2Fmp8kCEqtVCaaAXZloEGpi2cpesNxBSM2/5V0yn9QIistuyL9gIh4lJNCADcca5InRwbf0/NREvZivgo60BxCD7JJH2GTIrhMFDIftHhoW2eI6UBNIVnruUlloz3qOjo4/o5aWS5IQTLxxSnnyhI6OMmVj92QRjJaxiAVArmbATyhgb7GSLlCNT//IiXrD10Z3HZGbGYEBvg5w7daW6fAa6yr6O6Ra9YPtTl4C0x3de0fIP1M5kyd+OC91UAIoIobawyTgYFNYElhiJmBMtiuA/hZ8WUhmRGLeWU0swaf+sASbXQ3dzb4+n+In4cr+OCcUIycCGRWsTYK0I37pRTcw3797NwwZzMqaP7I3aZfQfI2Z2fNCS3t9xnSXFdYK68WEVr7CziLoxnJpjwziO0HIOmyfNTaK1haMdcCKf3sphrNc3s55oB4J8Xa0XO68gmNBf+bZlz+UU/foqcjke5OeqvLCB18uBPpCvcsA47yjNBwQAAAAK7GsU047fq5V/kMrRNsY3ka8lhroYt4/xvu/lf4b+9bgGNbYhv2xhgm69oPKF6UyuWKhzYDjVhT5PVYo0XUo3wlIFiTYKlKWXrnhqoav3QdDfyrUDtJ/Ak4PzGA2p+L+cxfHAMngrN3r1TdNJGdB54grZDV1hLK9jGz2LTYQbDkC2dQ0ZiCf7tCruU2Y62OtFSBgAVdVHFuVGoCsgYdsDBornIq+e2JpNNQFIFpmUyB/wgXe2nlE3Wgs8DKuGP52DybOWiLP9mFsSwS5n6RhUdZuAAABUxebsY0IYJKI4lhvXsZK85qcmnQV+Wbi1uXOfj+3R2lfwvtZW0CPzqFO1uYpUpc5J5f6v11c/IagbcgJ4magFQe8qnaO+ah7sFQ0MqYp0DZvHbr1Jn5j0RLTIB/vO77Ki93NlX8bkx47kcvrHHX2gyD8JkOAFrRhtN7qocAAAB9K0AAAAAAAAAAAAAAAA=" style="width:80px;height:80px;object-fit:contain;border:none;">
+                </div>
+                <div class="ai-name">腾讯元宝</div>
+                <div class="ai-info">腾讯生态AI</div>
+            </a>
+
+            <!-- 通义千问 -->
+            <a href="https://tongyi.aliyun.com" target="_blank" class="ai-card">
+                <div class="logo-box logo-tongyi">千</div>
+                <div class="ai-name">通义千问</div>
+                <div class="ai-info">阿里智能AI</div>
+            </a>
+        </div>
+
+        <p class="foot-desc">点击卡片即可跳转进入使用</p>
+    </div>
+</body>
+</html>
